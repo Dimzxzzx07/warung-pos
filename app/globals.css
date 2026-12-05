@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Latar belakang khusus kartu produk: hitam polos dengan gradasi halus */
+.product-dark-card {
+  background: radial-gradient(120% 120% at 50% 0%, #1c1c20 0%, #131316 45%, #0d0d0f 100%);
+}
+
+.product-photo-bg {
+  background: radial-gradient(100% 100% at 50% 30%, #232327 0%, #141416 70%, #101012 100%);
+}
+
+/* Struk digital: gaya kertas thermal */
+.thermal-paper {
+  font-family: var(--font-receipt, "Courier New", ui-monospace, monospace);
+  background: #fff;
+  color: #111;
+}
+
+/* Cetak: hanya area struk yang tampil */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
